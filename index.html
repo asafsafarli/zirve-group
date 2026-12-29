@@ -20,7 +20,8 @@
             <svg aria-hidden="true" viewBox="-4 2 104 76"><path fill="currentColor" d="M52 4V76H-3L20 40 24.5 47.04Z"/><path fill="#a8693c" d="M54.5 7.91L98.00 76H85.86L54.5 26.91ZM54.5 32.91L82.03 76H69.89L54.5 51.91ZM54.5 57.91L66.06 76H54.5Z"/></svg>
             <span class="logo-text">ZIRVE<small>GROUP</small></span>
         </a>
-        <nav aria-label="Əsas menyu">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menyu"><span></span></button>
+        <nav id="menu" aria-label="Əsas menyu">
             <a href="#novler">Növlər</a>
             <a href="#terkib">Tərkib</a>
             <a href="#muqayise">Müqayisə</a>
@@ -200,6 +201,19 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
         onScroll();
+
+        // Telefon menyusu
+        var menuBtn = document.querySelector('.menu-btn');
+        function setMenu(open) {
+            header.classList.toggle('menu-open', open);
+            menuBtn.setAttribute('aria-expanded', open);
+        }
+        menuBtn.addEventListener('click', function () { setMenu(!header.classList.contains('menu-open')); });
+        document.getElementById('menu').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && header.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
+        });
 
         document.querySelectorAll('input[name="color"]').forEach(function (input) {
             function apply() {

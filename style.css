@@ -37,6 +37,8 @@ nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 nav a { text-decoration: none; padding-block: .5rem; }
 nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 
+.menu-btn { display: none; }
+
 /* Giriş */
 .top { position: fixed; inset: 0 0 auto; z-index: 10; width: 100%; color: #fff; padding: 1.5rem max(1.25rem, (100% - 1120px) / 2); transition: padding .3s, background-color .4s, color .4s; }
 /* Buzlu şüşə: çalar seçilən taxta rəngindən (--board) gəlir */
@@ -55,7 +57,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 h1 span { display: block; overflow: hidden; padding-block: .06em .2em; margin-bottom: -.2em; }
 h1 i { display: block; font-style: normal; }
 .lead { font-size: 1.2rem; max-width: 40ch; }
-.colors { border: 0; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.colors { min-width: 0; border: 0; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
 .colors legend { padding: 0 0 .6rem; color: #b4c0c3; }
 .colors label { display: flex; align-items: center; gap: .65rem; cursor: pointer; min-height: 44px; }
 .colors input { position: absolute; opacity: 0; }
@@ -182,6 +184,9 @@ footer { background: var(--ink); color: #fff; padding-block: 3.5rem; }
 
 @media (max-width: 960px) {
     .types { grid-template-columns: 1fr 1fr; }
+    .type.wide:last-child { grid-column: auto; }
+    .hero-text { align-items: start; }
+    .colors { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; max-width: 22rem; }
 }
 @media (max-width: 720px) {
     .types { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -189,19 +194,35 @@ footer { background: var(--ink); color: #fff; padding-block: 3.5rem; }
     .pic { height: 260px; }
     .pic img[src*="doseme"] { object-position: 50% 60%; }
     .hero-text, .uses, .split { grid-template-columns: 1fr; }
-    .hero { padding-top: 7.5rem; }
-    html { scroll-padding-top: 6.5rem; }
-    .top, .top.scrolled { padding-block: .6rem .25rem; }
+    .hero { padding-top: 6rem; }
+    html { scroll-padding-top: 4rem; }
+    .top, .top.scrolled { flex-wrap: nowrap; padding-block: .6rem; }
+    /* Menyu düyməsi: iki xətt, açılanda çarpaz olur */
+    .js .menu-btn { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+    .menu-btn span, .menu-btn span::after { display: block; width: 24px; height: 2px; background: currentColor; transition: transform .3s, translate .3s; }
+    .menu-btn span { translate: 0 -4px; }
+    .menu-btn span::after { content: ""; transform: translateY(8px); }
+    .menu-open .menu-btn span { translate: 0 0; transform: rotate(45deg); }
+    .menu-open .menu-btn span::after { transform: rotate(-90deg); }
+    .js .top nav { position: absolute; inset: 100% 0 auto; display: none; padding: .25rem 1.25rem 1.25rem; background: var(--ink); max-height: calc(100svh - 68px); overflow-y: auto; border-bottom: 1px solid rgb(128 140 143 / .35); box-shadow: 0 24px 32px rgb(0 0 0 / .3); }
+    .js .top.menu-open nav { display: block; }
+    .js .top nav a { display: block; padding-block: .85rem; border-top: 1px solid rgb(128 140 143 / .35); font-size: 1.15rem; font-weight: 600; }
+    .js .top.menu-open { background-color: var(--ink); }
+    .js .top.on-light nav, .js .top.menu-open.on-light { background-color: var(--paper); }
     .logo svg { width: 46px; }
     .logo-text { font-size: 1.2rem; }
     .logo-text small { margin-top: .35rem; font-size: .6rem; }
-    nav { gap: 0 .8rem; font-size: .9rem; }
     .mix { flex-direction: column; }
     .mix div { padding: .75rem 1rem !important; }
-    svg text { font-size: 24px; }
+    svg text { font-size: 27px; }
     table { min-width: 0; font-size: .875rem; line-height: 1.45; }
-    th, td { padding: .75rem .75rem .75rem 0; overflow-wrap: anywhere; }
+    th, td { padding: .75rem .75rem .75rem 0; }
     tbody th { width: 27%; }
+}
+@media (max-width: 360px) {
+    table { font-size: .8rem; }
+    th, td { padding-right: .5rem; }
+    tbody th { width: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
