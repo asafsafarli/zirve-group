@@ -108,14 +108,49 @@ h1 span + span i { animation-delay: .27s; }
 /* Taxta növləri */
 .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 1.5rem; }
 .type.wide { grid-column: span 2; }
-.pic { height: 320px; overflow: hidden; border-radius: 4px; background: var(--band); }
+.pic { position: relative; height: 320px; overflow: hidden; border-radius: 4px; background: var(--band); }
 .pic img, .pic svg { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .8s cubic-bezier(.16, 1, .3, 1); }
 .pic img[src*="doseme"] { object-position: 50% 67%; }
 .pic img[src*="hasar"] { object-position: 50% 70%; }
 .pic img[src*="fasad"] { object-position: 50% 25%; }
 .pic img[src*="tavan"] { object-position: 50% 10%; }
 .pic img[src*="divar"] { object-position: 0 50%; }
-.type:hover .pic > * { scale: 1.04; }
+.pic:has(.peek:focus-visible) img, .pic:has(.peek:focus-visible) svg { scale: 1.05; }
+
+/* Şəklin üstündəki "Ətraflı": örtük seçilən taxta rəngindədir */
+.peek { position: absolute; inset: 0; display: none; align-items: end; width: 100%; padding: 1.5rem; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.js .peek { display: flex; }
+.peek::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgb(13 18 19 / .7)); }
+.peek span { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 1.05rem; font-weight: 650; }
+.peek span::after { content: ""; width: 11px; height: 11px; border: solid currentColor; border-width: 2px 2px 0 0; rotate: 45deg; }
+.peek:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+@media (hover: hover) {
+    .peek::before { --tint: color-mix(in srgb, var(--ink) 38%, var(--board)); background: linear-gradient(color-mix(in srgb, var(--tint) 35%, transparent), color-mix(in srgb, var(--tint) 94%, transparent) 85%); clip-path: inset(100% 0 0 0); transition: clip-path .7s cubic-bezier(.16, 1, .3, 1); }
+    .peek span { font-size: 1.75rem; font-stretch: 75%; font-weight: 700; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / .45); opacity: 0; translate: 0 24px; transition: opacity .35s, translate .7s cubic-bezier(.16, 1, .3, 1); }
+    .pic:hover img, .pic:hover svg { scale: 1.05; }
+    .pic:hover .peek::before, .peek:focus-visible::before { clip-path: inset(0); }
+    .pic:hover .peek span, .peek:focus-visible span { opacity: 1; translate: 0 0; transition-delay: .1s; }
+}
+
+/* Ətraflı pəncərəsi */
+html:has(.detail[open]) { overflow: hidden; }
+.detail { width: min(1000px, 100% - 2.5rem); max-width: none; height: min(640px, 100dvh - 2.5rem); max-height: none; padding: 0; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); overflow: hidden; }
+.detail[open] { display: grid; grid-template-columns: 1fr 1.15fr; animation: detail-in .6s cubic-bezier(.16, 1, .3, 1); }
+.detail::backdrop { background: rgb(13 18 19 / .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: show .4s; }
+@keyframes detail-in { from { opacity: 0; transform: translateY(32px); } }
+.detail-pic { min-height: 0; overflow: hidden; }
+.detail-pic img, .detail-pic svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.detail-body { min-height: 0; overflow-y: auto; padding: 2.5rem; }
+.detail h2 { margin: 0 3rem 1rem 0; font-size: clamp(1.75rem, 3.5vw, 2.4rem); }
+.detail-lead { color: var(--muted); }
+.detail-list { margin-top: 1.5rem; }
+.detail-list div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-block: .85rem; border-top: 1px solid var(--line); }
+.detail-list dt { font-size: 1rem; }
+.detail-spec { padding: .9rem 1rem; margin-top: .75rem; background: var(--band); font-weight: 600; }
+.detail-close { float: right; position: sticky; top: 0; z-index: 1; width: 44px; height: 44px; margin: -.5rem -.75rem 0 0; border: 0; border-radius: 50%; background: var(--band); color: inherit; cursor: pointer; }
+.detail-close::before, .detail-close::after { content: ""; position: absolute; top: 21px; left: 13px; width: 18px; height: 2px; background: currentColor; rotate: 45deg; }
+.detail-close::after { rotate: -45deg; }
+
 .type h3 { margin: 1.1rem 0 .4rem; font-size: 1.3rem; }
 .type p { max-width: 58ch; color: var(--muted); }
 .type .spec { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--ink); font-size: .95rem; font-weight: 600; }
@@ -192,6 +227,11 @@ footer { background: var(--ink); color: #fff; padding-block: 3.5rem; }
     .types { grid-template-columns: 1fr; gap: 2.5rem; }
     .type.wide { grid-column: auto; }
     .pic { height: 260px; }
+    .detail { height: auto; max-height: calc(100dvh - 2rem); width: calc(100% - 2rem); overflow-y: auto; }
+    .detail[open] { display: block; }
+    .detail-pic { height: 220px; }
+    .detail-body { overflow: visible; padding: 1.5rem 1.25rem; }
+    .detail-list div { grid-template-columns: 1fr; gap: .1rem; }
     .pic img[src*="doseme"] { object-position: 50% 60%; }
     .hero-text, .uses, .split { grid-template-columns: 1fr; }
     h1 { font-size: clamp(2rem, 10vw, 3.6rem); }
